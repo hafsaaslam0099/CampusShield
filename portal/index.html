@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusShield – Check a Link</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🛡️ CampusShield</h1>
+      <small>Phishing link, fake portal &amp; malicious QR detection</small>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Check</a>
+      <a href="logs.html">Admin Logs</a>
+      <a href="about.html">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Check a link</h2>
+      <form id="url-form" class="row">
+        <input type="text" id="url-input" placeholder="Paste a link, e.g. https://lms.nust.edu.pk/login" required>
+        <button type="submit" id="url-button">Check link</button>
+      </form>
+      <p class="hint">Shortened links (bit.ly, tinyurl…) are resolved first, then the real destination is analysed.</p>
+    </section>
+
+    <section class="card">
+      <h2>Check a QR code</h2>
+      <form id="qr-form" class="row">
+        <input type="file" id="qr-input" accept=".png,.jpg,.jpeg,.bmp,.webp" required>
+        <button type="submit" id="qr-button">Scan QR code</button>
+      </form>
+      <p class="hint">Upload a photo or screenshot of a QR code (PNG, JPG, BMP, WEBP – max 5 MB).</p>
+    </section>
+
+    <section class="card" id="result-card" hidden>
+      <h2>Result</h2>
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const resultCard = document.getElementById("result-card");
+    const result = document.getElementById("result");
+
+    async function run(button, task) {
+      button.disabled = true;
+      resultCard.hidden = false;
+      result.replaceChildren(el("p", "hint", "Checking…"));
+      try {
+        renderResult(result, await task(), false);
+      } catch (e) {
+        showError(result, "Could not reach the CampusShield server. Is backend/app.py running?");
+      }
+      button.disabled = false;
+    }
+
+    document.getElementById("url-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const url = document.getElementById("url-input").value;
+      run(document.getElementById("url-button"), () => checkUrl(url, "portal"));
+    });
+
+    document.getElementById("qr-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const file = document.getElementById("qr-input").files[0];
+      run(document.getElementById("qr-button"), () => checkQr(file));
+    });
+  </script>
+</body>
+</html>

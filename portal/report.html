@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusShield – Full Report</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🛡️ CampusShield</h1>
+      <small>Full report</small>
+    </div>
+    <nav>
+      <a href="index.html">Check</a>
+      <a href="logs.html">Admin Logs</a>
+      <a href="about.html">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Detailed report</h2>
+      <div id="report"><p class="hint">Loading…</p></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    // The extension overlay opens this page as report.html?url=<the link>
+    const report = document.getElementById("report");
+    const url = new URLSearchParams(window.location.search).get("url");
+
+    if (!url) {
+      showError(report, "No link given. Go to the Check page to test a link.");
+    } else {
+      checkUrl(url, "portal-report")
+        .then(r => renderResult(report, r, true))
+        .catch(() => showError(report, "Could not reach the CampusShield server."));
+    }
+  </script>
+</body>
+</html>

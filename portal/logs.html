@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusShield – Admin Logs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🛡️ CampusShield</h1>
+      <small>Admin view – redacted check history</small>
+    </div>
+    <nav>
+      <a href="index.html">Check</a>
+      <a href="logs.html" class="active">Admin Logs</a>
+      <a href="about.html">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Summary</h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recent checks</h2>
+      <p class="hint">Privacy: only the host name is stored – never the full path, query or page content.</p>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr><th>Time (UTC)</th><th>Checked by</th><th>Role</th><th>Source</th><th>Host</th><th>Result</th><th>Score</th></tr>
+          </thead>
+          <tbody id="log-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    async function loadStats() {
+      const data = await (await fetch(API + "/api/stats")).json();
+      const box = document.getElementById("stats");
+      const items = [["Total checks", data.stats.total, ""],
+                     ["Higher risk", data.stats["Higher risk"], "risk-high"],
+                     ["Needs review", data.stats["Needs review"], "risk-review"],
+                     ["Lower observed risk", data.stats["Lower observed risk"], "risk-low"]];
+      items.forEach(function ([title, number, cls]) {
+        const stat = el("div", "stat " + cls);
+        stat.appendChild(el("div", "num", String(number)));
+        stat.appendChild(el("div", "", title));
+        box.appendChild(stat);
+      });
+    }
+
+    async function loadLogs() {
+      const data = await (await fetch(API + "/api/logs?limit=100")).json();
+      const body = document.getElementById("log-rows");
+      if (data.checks.length === 0) {
+        const tr = el("tr");
+        const td = el("td", "hint", "No checks yet.");
+        td.colSpan = 7;
+        tr.appendChild(td);
+        body.appendChild(tr);
+      }
+      data.checks.forEach(function (c) {
+        const tr = el("tr");
+        const role = c.role === "admin" ? "👤 Admin" : "Student";
+        [c.checked_at, c.checked_by, role, c.source, c.host].forEach(v => tr.appendChild(el("td", "", v)));
+        const resultCell = el("td");
+        resultCell.appendChild(el("span", "badge " + riskClass(c.risk_label), c.risk_label));
+        tr.appendChild(resultCell);
+        tr.appendChild(el("td", "", String(c.risk_score)));
+        body.appendChild(tr);
+      });
+    }
+
+    loadStats().catch(() => {});
+    loadLogs().catch(() => {
+      document.getElementById("log-rows").replaceChildren(el("tr", "error", "Could not reach the server."));
+    });
+  </script>
+</body>
+</html>

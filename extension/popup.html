@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">🛡️ CampusShield</div>
+
+  <div class="section">
+    <button id="check-page">Check current page</button>
+  </div>
+
+  <div class="section">
+    <label for="url-input">Check a link</label>
+    <div class="row">
+      <input type="text" id="url-input" placeholder="https://...">
+      <button id="check-url">Check</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label for="qr-input">Check a QR code image</label>
+    <input type="file" id="qr-input" accept=".png,.jpg,.jpeg,.bmp,.webp">
+    <button id="check-qr">Scan QR</button>
+  </div>
+
+  <div id="result" class="result" hidden></div>
+
+  <details class="section">
+    <summary>Settings (who is checking)</summary>
+    <label for="user-name">Your name</label>
+    <input type="text" id="user-name" maxlength="40" placeholder="e.g. Hafsa">
+    <label for="user-role">Role</label>
+    <select id="user-role">
+      <option value="student">Student</option>
+      <option value="admin">Admin</option>
+    </select>
+    <button id="save-settings">Save</button>
+    <span id="saved" class="muted"></span>
+  </details>
+
+  <div class="footer">
+    <a href="#" id="open-portal">Open web portal</a> ·
+    <a href="#" id="open-logs">Admin logs</a>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

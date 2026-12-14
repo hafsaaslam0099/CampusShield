@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusShield – How it works</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🛡️ CampusShield</h1>
+      <small>How it works</small>
+    </div>
+    <nav>
+      <a href="index.html">Check</a>
+      <a href="logs.html">Admin Logs</a>
+      <a href="about.html" class="active">How it works</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Detection pipeline</h2>
+      <ol>
+        <li><strong>Input validation</strong> – only http(s) links or supported images are accepted.</li>
+        <li><strong>Shortener detection</strong> – bit.ly, tinyurl etc. are resolved first to find the real destination.</li>
+        <li><strong>URL preparation</strong> – the host, scheme, path and query are separated and the host is normalised.</li>
+        <li><strong>Feature extraction</strong> – length, digits, sub-domains, special symbols, IP use, suspicious words…</li>
+        <li><strong>Detection checks</strong> – a logistic-regression model + transparent rules + the verified <code>.edu.pk</code> list.</li>
+        <li><strong>Decision</strong> – <span class="badge risk-high">Higher risk</span>
+            <span class="badge risk-review">Needs review</span>
+            <span class="badge risk-low">Lower observed risk</span></li>
+        <li><strong>Result display</strong> – right-side overlay in the browser, with this portal for full details.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>How the score is calculated</h2>
+      <p>Risk score = (ML phishing probability × 60) + rule points, limited to 0–100.</p>
+      <ul>
+        <li>60 or more → <strong>Higher risk</strong></li>
+        <li>35 to 59 → <strong>Needs review</strong></li>
+        <li>below 35 → <strong>Lower observed risk</strong></li>
+      </ul>
+      <p class="hint">"Lower observed risk" does not mean "guaranteed safe" – it means no strong warning signs were found.</p>
+    </section>
+
+    <section class="card">
+      <h2>Team – Group 8</h2>
+      <table>
+        <tr><th>Phase</th><th>Work</th><th>Lead</th></tr>
+        <tr><td>1</td><td>Dataset, rules &amp; frontend</td><td>Hafsa Aslam</td></tr>
+        <tr><td>2</td><td>Model &amp; Flask backend (shortener resolution)</td><td>Muhammad Abdullah (Team Lead)</td></tr>
+        <tr><td>3</td><td>Chrome extension, QR decoding, right overlay</td><td>Muhammad Ahmad</td></tr>
+        <tr><td>4</td><td>Testing &amp; documentation</td><td>Haymawn Sohail</td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

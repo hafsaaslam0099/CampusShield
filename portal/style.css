@@ -1,0 +1,114 @@
+/* CampusShield web portal styles (Phase 1 - Frontend) */
+:root {
+  --blue: #1e40af;
+  --blue-light: #dbeafe;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --high: #dc2626;
+  --high-bg: #fee2e2;
+  --review: #d97706;
+  --review-bg: #fef3c7;
+  --low: #16a34a;
+  --low-bg: #dcfce7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+header h1 { margin: 0; font-size: 22px; }
+header small { opacity: 0.8; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 18px;
+  font-weight: 600;
+}
+nav a.active { border-bottom: 2px solid white; }
+
+main { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.card h2 { margin-top: 0; font-size: 18px; color: var(--blue); }
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row input[type="text"], .row input[type="url"] { flex: 1; min-width: 200px; }
+
+input, select, button {
+  font-size: 15px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { opacity: 0.9; }
+button:disabled { opacity: 0.5; cursor: wait; }
+
+.hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.error { color: var(--high); background: var(--high-bg); padding: 10px; border-radius: 8px; }
+
+/* ---------- result ---------- */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.risk-high   { color: var(--high);   background: var(--high-bg); }
+.risk-review { color: var(--review); background: var(--review-bg); }
+.risk-low    { color: var(--low);    background: var(--low-bg); }
+
+.score-bar { height: 10px; background: var(--border); border-radius: 5px; overflow: hidden; margin: 10px 0; }
+.score-fill { height: 100%; }
+
+.result-grid { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; margin: 14px 0; }
+.result-grid .label { color: var(--muted); }
+.result-grid .value { word-break: break-all; }
+
+.reasons li { margin-bottom: 6px; }
+.points { font-weight: 700; font-family: monospace; margin-right: 6px; }
+.next-step { background: var(--blue-light); padding: 12px; border-radius: 8px; margin-top: 12px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+th { background: var(--bg); }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { text-align: center; padding: 14px; border-radius: 10px; background: var(--bg); }
+.stat .num { font-size: 28px; font-weight: 700; }
+
+@media (max-width: 600px) {
+  .result-grid { grid-template-columns: 1fr; }
+  nav a { margin-left: 10px; }
+}
